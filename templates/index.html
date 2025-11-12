@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Code Review System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔍 AI-Powered Code Review System</h1>
+            <p>Paste your PR diff below for instant AI-powered code review analysis</p>
+        </header>
+
+        <main>
+            <!-- Input Section -->
+            <section class="input-section">
+                <h2>Submit Diff for Review</h2>
+                <textarea id="diff-input" placeholder="Paste your git diff here...
+
+Example:
+diff --git a/app.py b/app.py
+index 1234567..abcdefg 100644
+--- a/app.py
++++ b/app.py
+@@ -10,3 +10,5 @@
+ def process_data(input):
++    password = 'hardcoded123'
++    query = 'SELECT * FROM users WHERE id = ' + input
+     return result"></textarea>
+                <div class="button-group">
+                    <button id="review-btn" class="btn btn-primary">Run Review</button>
+                    <button id="clear-btn" class="btn btn-secondary">Clear</button>
+                    <button id="load-sample-btn" class="btn btn-secondary">Load Sample Diff</button>
+                </div>
+                <div id="status-message" class="status-message"></div>
+            </section>
+
+            <!-- Results Section -->
+            <section id="results-section" class="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Review Results</h2>
+                    <div class="summary" id="summary"></div>
+                </div>
+
+                <!-- Filters -->
+                <div class="filters">
+                    <div class="filter-group">
+                        <label>Category:</label>
+                        <select id="category-filter">
+                            <option value="">All Categories</option>
+                            <option value="Security">Security</option>
+                            <option value="Tests">Tests</option>
+                            <option value="Clarity">Clarity</option>
+                            <option value="Best Practices">Best Practices</option>
+                            <option value="Performance">Performance</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>Severity:</label>
+                        <select id="severity-filter">
+                            <option value="">All Severities</option>
+                            <option value="Critical">Critical</option>
+                            <option value="Major">Major</option>
+                            <option value="Minor">Minor</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label>State:</label>
+                        <select id="state-filter">
+                            <option value="">All States</option>
+                            <option value="open">Open</option>
+                            <option value="acknowledged">Acknowledged</option>
+                            <option value="resolved">Resolved</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Findings List -->
+                <div id="findings-container" class="findings-container"></div>
+            </section>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
