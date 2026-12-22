@@ -42,7 +42,7 @@ git diff main...my-branch | jq -Rs '{diff: .}' | \
 pytest test_app.py -v
 ```
 
-**Known issue:** 8 of 9 tests pass. `test_finding_state_transitions` fails.
+The tests use an in-memory database, so they leave your saved reviews alone.
 
 ## License
 

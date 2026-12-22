@@ -3,21 +3,29 @@ Smoke tests for Code Review System
 Demonstrates: submit sample diff → receive ≥ 3 findings across ≥ 2 categories → persist & reload
 """
 
-import pytest
 import json
-from app import app, db
+import os
+
+import pytest
+
+# The database is chosen when app.py is imported, so this has to come first
+os.environ['DATABASE_URL'] = 'sqlite:///:memory:'
+
+from app import app, db  # noqa: E402
 
 
 @pytest.fixture
 def client():
     """Create test client"""
     app.config['TESTING'] = True
-    app.config['SQLALCHEMY_DATABASE_URI'] = 'sqlite:///:memory:'
 
     with app.test_client() as client:
         with app.app_context():
             db.create_all()
         yield client
+        with app.app_context():
+            db.session.remove()
+            db.drop_all()
 
 
 @pytest.fixture
